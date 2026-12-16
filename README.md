@@ -15,13 +15,6 @@
 4. **Complexity Filter:** A single-source rule (`1 vs 0`) is kept only if it reduces code, architectural, operational, or cognitive complexity; formatting ceremony and domain-specific baggage (kernel macros, compiler extensions, OOP/web ceremony) are dropped.
 5. **Cross-File Harmony:** `philosophy.md` (design and architecture) and `style.md` (code form and mechanics) reinforce each other without contradiction, with principles restated in C99 systems programming terms.
 
-### Process
-
-1. **Evidence extraction:** Extract verbatim normative statements from each source, tagged by source, kind, and topic slug.
-2. **Decision resolution:** Group statements by topic and settle conflicts and edge-case tensions strictly via the hierarchy.
-3. **Drafting:** State each rule once in its proper jurisdiction (`philosophy.md` or `style.md`) with explicit cross-references and compilable C99 examples.
-4. **Verification:** Audit quote fidelity, cross-file consistency, and zero-warning compilation under `cc -std=c99 -pedantic -Wall -Wextra`.
-
 ## Sources
 
 ### Primary Foundation
