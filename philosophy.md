@@ -1,6 +1,6 @@
 # C99 systems development philosophy
 
-Companion to `style.md`. This specification governs design, architecture, and workflow for C99 systems software built for a single Arch Linux machine. Code form and C99 mechanics live in `style.md`. These principles guide judgement. A project may relax a rule for a concrete reason if the choice holds uniformly across that project.
+Companion to `style.md`. This specification governs design, architecture, and workflow for C99 systems software targeting modern glibc-based Linux systems. Code form and C99 mechanics live in `style.md`. These principles guide judgement. A project may relax a rule for a concrete reason if the choice holds uniformly across that project.
 
 ## 1. The creed
 
@@ -167,7 +167,7 @@ When a single operation needs caller-defined behavior (such as a filter predicat
 
 ## 9. Platform and dependencies
 
-9.1 **Target platform.** The platform is ISO C99 and the Arch Linux base system: the Linux kernel, `glibc` with `_GNU_SOURCE`, `cc`, `make`, `sh`, and core utilities. Using the base system directly is not taking an external dependency, and rewriting what `glibc` or Linux syscalls already provide is waste (except as noted in §3.6). Strict C99 without compiler extensions is kept as a simplicity boundary, not for cross-platform portability.
+9.1 **Target platform.** The platform is ISO C99 and a modern glibc-based Linux base system: the Linux kernel, `glibc` with `_GNU_SOURCE`, `cc`, `make`, `sh`, and core utilities. Using the base system directly is not taking an external dependency, and rewriting what `glibc` or Linux syscalls already provide is waste (except as noted in §3.6). Strict C99 without compiler extensions is kept as a simplicity boundary, not for cross-platform portability.
 
 9.2 **Choose boring technology.** Prefer mature tools with well-understood failure modes over novel tools full of unknown unknowns. Treat novelty and external dependencies outside the base system as a strictly bounded budget with a default spend of zero (never more than a handful of justified exceptions across an entire system).
 
@@ -177,7 +177,7 @@ When a single operation needs caller-defined behavior (such as a filter predicat
 
 9.5 **Avoid, copy, or wrap.** A little copying is better than a little dependency. When you need one small routine, read its code, build it with `-Wall -Wextra`, and copy only that piece in-tree (stripping comments from `.c` and `.h` files while preserving copyright and license notices in `LICENSE`) so you own every line. Adopt a full external library only for deep, vetted domains (such as SQLite, zlib, or audited cryptography).
 
-9.6 **Inspect, qualify, wrap, and upgrade deliberately.** Before adopting a library, inspect its API clarity, source readability, compiler warnings, test coverage, bug and CVE history, maintenance health, license, and transitive dependencies. Isolate it behind a thin wrapper module so external types never leak into project headers (`style.md` §4.7). Write a small qualification test for the exact behavior you rely on and rerun it after Arch rolling updates. Pin versions and verify hashes when vendoring, audit diffs before upgrades, apply security fixes promptly, and periodically re-evaluate dependencies that stop changing to spot abandoned or unpatched upstream projects.
+9.6 **Inspect, qualify, wrap, and upgrade deliberately.** Before adopting a library, inspect its API clarity, source readability, compiler warnings, test coverage, bug and CVE history, maintenance health, license, and transitive dependencies. Isolate it behind a thin wrapper module so external types never leak into project headers (`style.md` §4.7). Write a small qualification test for the exact behavior you rely on and rerun it after system library updates. Pin versions and verify hashes when vendoring, audit diffs before upgrades, apply security fixes promptly, and periodically re-evaluate dependencies that stop changing to spot abandoned or unpatched upstream projects.
 
 9.7 **Isolate untrusted input.** C provides no memory-safety isolation inside one address space. Run parsers handling complex untrusted input in a separate unprivileged process using Linux kernel mechanisms (`fork`, `chroot`, namespaces, `seccomp`, dropped capabilities).
 

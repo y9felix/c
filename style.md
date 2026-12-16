@@ -1,6 +1,6 @@
 # C99 systems programming style
 
-Companion to `philosophy.md`. This specification governs C99 code form, layout, and mechanics on a single Arch Linux machine. Architectural design and workflow live in `philosophy.md`.
+Companion to `philosophy.md`. This specification governs C99 code form, layout, and mechanics for modern glibc-based Linux systems. Architectural design and workflow live in `philosophy.md`.
 
 ## 1. Prime rule and consistency
 
